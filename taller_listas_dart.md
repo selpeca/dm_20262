@@ -38,4 +38,7 @@ Dada una lista de notas en orden cronológico, encuentra la **racha más larga**
 **Salida esperada:**
 ```
 Racha más larga de aprobados: 3
+
+
+
 ```
