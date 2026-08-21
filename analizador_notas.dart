@@ -1,46 +1,37 @@
 void main(){
-  var nombre = "Neir";
-  int edad = 21;
-
-  print("$nombre tiene ${edad + 1} años");
-
   SacarPromedio();
 }
 
 
 void SacarPromedio(){
-  List<double> notas = [4.9 ,4.3, 2.3, 3.0, 3.3, 2.8];
-  List<double> mayor = [];
-  List<double> menor = [];
+  List<double> notas = [4.9 ,4.3, 2.3, 3.0, 3.3, 2.8,5.0];
+  List<double> notasAprobadas = [];
+  List<double> notasReprobadas = [];
 
   double suma = 0;
   int size = notas.length;
 
+// Verificar qué notas son aprobadas
   for (var i = 0; i < size; i++){
 
     suma += notas[i];
     
     if (notas[i] >= 3){
-      mayor.add(notas[i]);
+      notasAprobadas.add(notas[i]);
     }else{
-      menor.add(notas[i]);
+      notasReprobadas.add(notas[i]);
     }
   }
 
-  List <double> notasOrdenadas = notas;
-  double aux = 0;
-
+// Hallar el indice de la nota mayor
+  int mayor = 0;
    for (var i = 0; i < size; i++){
-    for (var j = 0; j < size-1; j++){
-     if( notasOrdenadas[j] < notasOrdenadas[j + 1]){
-      aux = notasOrdenadas[j];
-      notasOrdenadas[j] = notasOrdenadas[j+1];
-      notasOrdenadas[j+1] = aux;
-     }
-    
+    if(notas[mayor] < notas[i]){
+      mayor = i;
     }
   }
 
+  // RESULTADO
   double promedio = suma / size;
   print("El promedio es: $promedio");
 
@@ -50,6 +41,6 @@ void SacarPromedio(){
     print("Reprobado");
   }
 
-  print("Notas mayores a 3: $mayor \n Notas menor a 3: $menor");
-  print("Notas más alta: ${notasOrdenadas[0]}");
+  print("Notas mayores a 3: $notasAprobadas  | ${notasAprobadas.length} \n Notas menor a 3: $notasReprobadas | ${notasReprobadas.length}");
+  print("Notas más alta: ${notas[mayor]}");
 }
