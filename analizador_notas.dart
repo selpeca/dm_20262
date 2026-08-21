@@ -8,10 +8,11 @@ void main(List<String> args) {
     total += nota;
   }
 
+  double avg = total / notas.length;
   print('la suma de las notas es: $total');
-  print('el promedio de las notas es: ${total / notas.length}');
+  print('el promedio de las notas es: $avg');
 
-  if (total / notas.length >= 3) {
+  if (avg >= 3) {
     print('El estudiante aprobó');
   } else {
     print('El estudiante reprobó');
