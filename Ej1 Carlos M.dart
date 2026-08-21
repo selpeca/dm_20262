@@ -7,8 +7,10 @@ void main() {
   int count =0;
   for (var nota in notasAlumno) {
     sum += nota;
-    count +=1;
-  }
+      if (nota >= 3.0) {
+        count += 1;
+      }
+  } 
 
   double avg = sum / notasAlumno.length;
 
