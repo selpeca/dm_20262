@@ -17,7 +17,7 @@ void main(){
 
   print("El promedio de sus notas es de: $promedio");
 
-  if( promedio > 3.0){
+  if( promedio >= 3.0){
     print("Usted aprobo la asignatura");
   } else{
     print("Usted no aprobo la asignatura");
